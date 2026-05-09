@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 图片检测器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">这张图片是 AI 生成的吗？</h1>
+            <p class="subtitle">上传图片，本地分析，无需上传云端</p>
+        </header>
+
+        <div id="upload-area" class="upload-area">
+            <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden>
+            <div class="upload-content">
+                <div class="upload-icon">📤</div>
+                <p class="upload-text">拖拽图片到这里，或<span class="browse-link">点击浏览</span></p>
+                <p class="upload-hint">支持 JPG、PNG、WebP（最大 10MB）</p>
+            </div>
+        </div>
+
+        <div id="error-msg" class="error-msg hidden"></div>
+
+        <!-- Preview + Detect button (shown after selecting image) -->
+        <div id="preview-section" class="preview-section hidden">
+            <div class="preview-image">
+                <img id="preview-img" src="" alt="预览">
+            </div>
+            <p id="preview-filename" class="preview-filename"></p>
+            <button id="detect-btn" class="detect-btn">🔍 开始检测</button>
+            <button id="re-select-btn" class="re-select-btn">重新选择</button>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>正在分析图片...</p>
+            <p id="loading-detail" class="loading-detail"></p>
+        </div>
+
+        <div id="result" class="result hidden">
+            <div class="result-header">
+                <h2>分析结果</h2>
+                <button id="clear-result" class="btn-clear">✕</button>
+            </div>
+            <div class="result-content">
+                <div class="result-image">
+                    <img id="result-img" src="" alt="上传的图片">
+                </div>
+                <div class="result-info">
+                    <div id="result-badge" class="result-badge"></div>
+                    <div class="confidence-bar">
+                        <div id="confidence-fill" class="confidence-fill"></div>
+                    </div>
+                    <p id="result-detail" class="result-detail"></p>
+                    <details class="tech-details" open>
+                        <summary>技术细节</summary>
+                        <div id="tech-detail-text" class="tech-detail-content"></div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div id="history-section" class="history-section hidden">
+            <div class="history-header">
+                <h2>历史记录</h2>
+                <button id="clear-history" class="btn-text">清空</button>
+            </div>
+            <div id="history-list" class="history-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

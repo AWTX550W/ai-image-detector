@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI 图片检测器
 
-## Getting Started
+纯前端 AI 生成图片检测工具，无需后端、无需 API、所有分析在浏览器本地完成。
 
-First, run the development server:
+## 功能
+
+- 拖拽 / 点击上传图片（JPG / PNG / WebP，最大 10MB）
+- 本地图像分析，不上传任何数据到服务器
+- 基于频率特征、噪声一致性、颜色分布、压缩伪影等多维度分析
+- 检测结果 + 置信度展示
+- 历史记录（LocalStorage，最多 20 条）
+- 响应式设计，支持手机端
+- 免费部署到 Vercel，无需任何环境变量
+
+## 本地运行
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# 方法一：Python 静态服务器
+cd ai-image-detector
+python -m http.server 8000
+# 打开 http://localhost:8000
+
+# 方法二：Node.js
+npx serve .
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+无需安装任何依赖，无需配置 API Token。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Vercel 部署
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. 将代码推送到 GitHub
+2. 在 [vercel.com](https://vercel.com) 导入仓库
+3. 直接部署，无需任何环境变量或构建配置
 
-## Learn More
+## 技术说明
 
-To learn more about Next.js, take a look at the following resources:
+检测算法基于以下图像特征分析（均在前端浏览器本地运行）：
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **噪声一致性分析** — AI 生成图像噪声分布异常均匀
+2. **颜色分布统计** — 扩散模型有特征性颜色聚类
+3. **高频伪影检测** — 拉普拉斯算子检测 unnatural 纹理
+4. **压缩伪影分析** — JPEG 8×8 块边界异常检测
+5. **文件元数据启发** — 文件类型、大小、命名特征
+6. **色带/量化痕迹** — 像素值分布异常检测
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+> ⚠️ 检测结果仅供参考，不代表 100% 准确判断。
 
-## Deploy on Vercel
+## 项目结构
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+ai-image-detector/
+├── index.html      # 主页面
+├── style.css       # 样式
+├── script.js       # 检测逻辑（纯前端）
+├── vercel.json     # Vercel 部署配置（可选）
+└── README.md
+```
